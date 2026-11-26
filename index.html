@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPRS, Ülke Puanı ve PWC Harfi</title>
+<meta name="description" content="Yamaç paraşütü mesafe yarışlarında WPRS nasıl hesaplanır, ülke puanı nedir, PWC seçim harfi nasıl alınır ve Türkiye için TPS ile Türkiye Şampiyonası nasıl işler.">
+<style>
+  :root{
+    --bg:#f7f8fa; --panel:#ffffff; --ink:#1b1f24; --muted:#5b6470; --line:#e3e6ea;
+    --accent:#0b63ce; --accent-ink:#ffffff; --soft:#eaf2fd; --warn:#fff6e0; --warn-ink:#7a5200;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1317; --panel:#171c22; --ink:#e8ecf1; --muted:#9aa5b1; --line:#2a323c;
+      --accent:#5aa3ff; --accent-ink:#0b1320; --soft:#17283d; --warn:#3a2d0c; --warn-ink:#ffd27a;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1317; --panel:#171c22; --ink:#e8ecf1; --muted:#9aa5b1; --line:#2a323c;
+    --accent:#5aa3ff; --accent-ink:#0b1320; --soft:#17283d; --warn:#3a2d0c; --warn-ink:#ffd27a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{background:linear-gradient(135deg,#0b63ce,#1e9bff);color:#fff;padding:48px 16px 40px}
+  header .wrap{max-width:960px;margin:0 auto}
+  header h1{margin:0 0 8px;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.2}
+  header p{margin:0;opacity:.92;max-width:720px}
+  nav{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);z-index:5}
+  nav .wrap{max-width:960px;margin:0 auto;padding:8px 16px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap}
+  nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.92rem}
+  nav a:hover{background:var(--soft);color:var(--accent)}
+  main{max-width:960px;margin:0 auto;padding:16px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 20px;margin:20px 0}
+  h2{margin:0 0 12px;font-size:1.45rem}
+  h3{margin:22px 0 8px;font-size:1.1rem}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin:4px 0}
+  code,.f{font-family:var(--mono);font-size:.92em;background:var(--soft);padding:1px 6px;border-radius:4px}
+  pre{background:var(--soft);padding:12px 14px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:.9rem;line-height:1.5}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0 14px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  .tbl{overflow-x:auto}
+  .letter td,.letter th{text-align:center;padding:4px 5px;font-family:var(--mono);font-size:.85rem}
+  .letter th:first-child,.letter td:first-child{text-align:left;font-family:inherit;white-space:nowrap}
+  .hl{background:var(--soft);font-weight:600}
+  .note{background:var(--warn);color:var(--warn-ink);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.93rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+  .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .card b{display:block;margin-bottom:4px}
+  .big{font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1.2}
+  .calc{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+  .calc label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+  select,input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+  .result{display:flex;align-items:center;justify-content:center;min-width:90px;height:44px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:700 1.6rem var(--mono)}
+  .muted{color:var(--muted);font-size:.9rem}
+  footer{max-width:960px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.88rem}
+  a{color:var(--accent)}
+  @media (max-width:640px){.calc{grid-template-columns:1fr 1fr}.result{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>WPRS, ülke puanı ve PWC harfi</h1>
+    <p>Yamaç paraşütü mesafe (XC) yarışlarında dünya sıralaması nasıl hesaplanır, bir ülkenin puanı nereden gelir ve Dünya Kupası'na (PWC) seçilmek için gereken harf Türkiye'de nasıl alınır. Kurallar PWCA 2025 yarışma kuralları, FAI Sporting Code Section 7 ve THSF Mesafe Yarışma Talimatı'ndan derlendi.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#wprs">WPRS</a>
+  <a href="#formul">Formül</a>
+  <a href="#ulke">Ülke puanı</a>
+  <a href="#pwc">PWC harfi</a>
+  <a href="#hesap">Harf hesaplayıcı</a>
+  <a href="#turkiye">Türkiye: TPS ve Şampiyona</a>
+  <a href="#milli">Millî takım</a>
+  <a href="#kaynak">Kaynaklar</a>
+</div></nav>
+
+<main>
+
+<section id="wprs">
+  <h2>WPRS nedir?</h2>
+  <p><b>WPRS</b> (World Pilot Ranking Scheme), FAI'nin yamaç paraşütü ve yelken kanat komisyonu <b>CIVL</b>'in yürüttüğü dünya pilot sıralamasıdır. Yalnızca FAI onaylı yarışmaların (Kategori 1: Dünya ve Kıta Şampiyonaları; Kategori 2: onaylı diğer yarışmalar, PWC dahil) sonuçları sıralamaya girer. Her disiplin için ayrı sıralama tutulur; mesafe için <b>Paragliding XC</b> sıralaması geçerlidir. Sıralama <a href="https://civlcomps.org/rankings">civlcomps.org/rankings</a> adresinde yayınlanır ve her ayın 1'inde güncellenir.</p>
+  <div class="grid">
+    <div class="card"><b>Ne sayılır?</b>Son 3 yıl içindeki yarışmalarından <b>en iyi 4 sonucun</b> toplamı pilotun puanıdır.</div>
+    <div class="card"><b>Zamanla erir</b>Her yarışmanın puanı bitiş tarihinden itibaren S‑eğrisiyle azalır ve 3 yıl (1096 gün) sonunda sıfırlanır.</div>
+    <div class="card"><b>Yarışmanın gücü</b>Kazanan en fazla 100 puan alır. O tavana yaklaşmak için yarışmada güçlü ve çok pilot olması gerekir.</div>
+    <div class="card"><b>CIVL ID şart</b>Sonuçların sıralamaya işlenmesi için pilotun CIVL ID'si olmalı; PWC'ye kayıt için de zorunlu.</div>
+  </div>
+  <p class="muted">Sonuçlar organizatör gönderip CIVL yarışma koordinatörü onayladıktan sonra işlenir. Biten ayın yarışması onaydan sonraki gün sıralamaya eklenir.</p>
+</section>
+
+<section id="formul">
+  <h2>Formül: bir yarışmadan kaç puan gelir?</h2>
+  <pre>WPR = round( Pp × Pq × Pn × Ta × Td × 100 , 1 )</pre>
+  <div class="tbl"><table>
+    <tr><th>Faktör</th><th>Anlamı</th><th>Nasıl hesaplanır</th></tr>
+    <tr><td><b>Pp</b><br>pilot puanı</td><td>Senin o yarışmadaki performansın</td><td><span class="f">(puanın − sonuncunun puanı) / (birincinin puanı − sonuncunun puanı)</span>. Birinci 1.0, sonuncu 0.0 alır. Sıraya değil, gerçek puan farkına göre dağılır.</td></tr>
+    <tr><td><b>Pq</b><br>katılımcı kalitesi</td><td>Yarışmaya gelen pilotlar ne kadar güçlü?</td><td>Katılan pilotların yarışma öncesi WPRS puanları toplanır, "dünyanın en iyileri gelseydi" olacak toplama bölünür. <span class="f">Pq = srp/srtp × (1 − Pq_min) + Pq_min</span>, alt sınır 0.2. En güçlü PWC'ler bile genelde 0.7‑0.8 arasında kalır.</td></tr>
+    <tr><td><b>Pn</b><br>katılımcı sayısı</td><td>Yarışma kalabalık mı?</td><td><span class="f">Pn = pilot sayısı / son 12 ayın ortalama pilot sayısı</span>, tavan 1.2. Ortalamanın biraz üstü tam değer alır.</td></tr>
+    <tr><td><b>Ta</b><br>yarışma başarısı</td><td>Kaç geçerli görev uçuldu?</td><td>0 görev: 0 · 1 görev: 0.5 · 2 görev: 0.8 · 3+ görev: 1.0. Yani yarışma 3 geçerli görevle tam değerine ulaşır.</td></tr>
+    <tr><td><b>Td</b><br>zaman aşınması</td><td>Sonuç ne kadar eski?</td><td><span class="f">Td = 1 / (1 + 2^(gün/1096 × 20 − 10))</span>. İlk aylarda ~1.0, 1.5 yılda 0.5, 3 yılda 0.</td></tr>
+  </table></div>
+  <p>Pratikte şu anlama gelir: güçlü pilotların geldiği, kalabalık ve en az 3 görev uçulmuş bir yarışmayı kazanmak 70‑80 puan değerindedir. Küçük bir ulusal yarışmanın birincisi aynı formülle 20‑30 puanla kalabilir. Puanın, bu yarışmalardan en iyi dördünün (zaman aşınması uygulanmış) toplamıdır.</p>
+  <div class="note">Faktör tanımları CIVL'in 2007 Plenary'de kabul ettiği ve bugün de Section 7E'de geçerli olan formülden alındı. Sabitler (Pq_min 0.2, Pn_max 1.2, Td sabitleri 2 ve 20) güncel Section 7E'ye göre küçük farklılık gösterebilir; otorite metin <a href="https://www.fai.org/civl-documents">FAI CIVL Documents</a> altındaki Section 7E'dir.</div>
+</section>
+
+<section id="ulke">
+  <h2>Ülke puanı nasıl hesaplanır?</h2>
+  <p>CIVL ayrıca bir <b>Nations</b> (ülkeler) sıralaması yayınlar. FAI Sporting Code Section 7 ortak bölümüne göre ülke puanı, o ülkenin belirli sayıda pilotunun bireysel WPRS puanlarının toplamıdır. civlcomps.org'daki tabloda her ülke için <b>en iyi 4 pilot</b> listelenir ve ülke puanı bu dört pilotun puanlarının toplamına eşittir. Pilotun "ülkesi", FAI sportif lisansındaki ülkedir; vatandaşlık veya ikamet değil.</p>
+  <h3>Türkiye örneği (CIVL sıralaması, Kasım 2026)</h3>
+  <div class="grid">
+    <div class="card"><b>Türkiye</b><span class="big">37.</span>88 ülke arasında · 649.2 puan · 218 sıralı pilot</div>
+    <div class="card"><b>Sayılan 4 pilot</b>
+      <table style="margin:4px 0 0;font-size:.88rem">
+        <tr><td>Adem Berk Aksoy</td><td>187.6</td></tr>
+        <tr><td>Umut Aslan</td><td>176.1</td></tr>
+        <tr><td>Durali Karaca</td><td>159.0</td></tr>
+        <tr><td>Utku Berk Ersoy</td><td>126.5</td></tr>
+        <tr class="hl"><td>Toplam</td><td>649.2</td></tr>
+      </table></div>
+    <div class="card"><b>İlk 3 ülke</b>Fransa 1586.3 · Almanya 1392.9 · İtalya 1355.0</div>
+  </div>
+  <p>Ülke sıralamasını yükseltmenin tek yolu, ilk dört pilotun bireysel puanlarını artırmaktır. Bu da güçlü (yüksek Pq) ve kalabalık yarışmalara gidip iyi sonuç almak demektir; pilot sayısı (218) ülke puanına doğrudan katkı yapmaz.</p>
+  <div class="note">Dikkat: CIVL'in bu ülke sıralaması ile PWCA'nın aşağıda anlatılan <b>Nation Level</b> tablosu farklı şeylerdir. CIVL sıralaması WPRS puanlarından, PWCA ülke seviyesi ise Dünya Kupası ve Dünya Şampiyonası sonuçlarından hesaplanır.</div>
+</section>
+
+<section id="pwc">
+  <h2>PWC'de harf nasıl alınır?</h2>
+  <p>Dünya Kupası etkinliklerine (her biri maksimum 125 pilot) <b>WPRS ile değil</b>, PWCA'nın kendi <b>kalifikasyon harfi</b> sistemiyle seçilirsin. Mantık şu:</p>
+  <ol>
+    <li>PWCA'nın "seçici" (selective) saydığı her yarışmada, yarışmanın <b>seviyesine</b> ve senin <b>derecene</b> göre bir harf alırsın: A en iyi, sonra B, C, … N. N'nin altı <b>X</b> sayılır.</li>
+    <li>PWC Ofisi, bir önceki sezondan <b>en iyi iki harfini</b> alır (ör. "BD"). Pilotlar önce birinci harfe, eşitlikte ikinci harfe göre sıralanır: AA › AB › AC › … › BB › BC …</li>
+    <li>Etkinlikten 90 gün önce kayıt kapanır, liste bu sıraya göre doldurulur. Seçilen pilot 5 gün içinde ödemezse yeri bekleme listesindeki ilk pilota geçer. Yerlerin en az %10'u kadın pilotlara ayrılır.</li>
+    <li>Eşitlikte daha önce PWC uçmamış pilot, hâlâ eşitse daha genç pilot öne geçer.</li>
+  </ol>
+  <h3>Hangi yarışmalar seçici?</h3>
+  <ul>
+    <li><b>World Class (Seviye 0):</b> tüm PWC etkinlikleri ve Süper Final.</li>
+    <li><b>Class 1:</b> ulusal şampiyonalar (ulusal sıralama), ulusal ligler, açık ulusal şampiyonalar, PWCA'nın kabul ettiği diğer uluslararası açık yarışmalar, <b>Pre‑PWC</b>'ler ve Asya Turu.</li>
+    <li>Her ülke <b>iki sıralama</b> gönderebilir: genelde <b>şampiyona</b> ve <b>lig</b>. Böylece her ülkenin yarışma pilotu en az iki harf alabilir. Yarışmaların PWCA takviminde önceden duyurulması ve sonuçların ofise gönderilmesi şart.</li>
+    <li>Seri sınıf / spor sınıfı gibi CCC kanatları dışlayan yarışmalar kabul edilmez.</li>
+  </ul>
+  <h3>Ülke seviyesi (Nation Level 1‑7)</h3>
+  <p>Ulusal sonuçları ülkeler arasında karşılaştırmak için her ülkeye 1 (en güçlü) ile 7 arasında bir seviye verilir. Seviye, bir önceki sezon PWC'lerde puan alan en iyi 3 pilotun sıralamaları toplamı (ağırlık 2) ile son FAI Dünya Şampiyonası'ndaki en iyi 3 pilotun sıralamaları toplamından (ağırlık 1) hesaplanıp 1000'e normalize edilir. Eksik pilot, en büyük yarışmadaki pilot sayısı + 1 ile doldurulur. Tablo her sezon sonunda güncellenir.</p>
+  <div class="tbl"><table>
+    <tr><th>Seviye</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+    <tr><td>Normalize puan</td><td>0‑10</td><td>11‑90</td><td>91‑250</td><td>251‑390</td><td>391‑560</td><td>561‑750</td><td>751‑1000</td></tr>
+    <tr><td>Örnek ülkeler (2025 sezonu)</td><td>FRA 9</td><td>GBR 34, GER 60, ITA 70, SUI 87</td><td>BRA 130, POL 146, CZE 173, USA 179, AUT 189, MKD 207, ESP 220, AUS 236, BEL 248</td><td>ROU 279, JPN 281, HUN 288, NOR 335, IND 339, CHN 371, KOR 375, COL 382</td><td>MEX 426, <b>TUR 477</b>, KAZ 493, SLO 513, SWE 528, IRI 554</td><td>SRB 592, POR 624, UKR 625, …</td><td>IRL, LTU, … RSA</td></tr>
+  </table></div>
+  <p><b>Türkiye 2025 sezonunda Seviye 5'tir</b> (PWC sıralama toplamı 81, Dünya Şampiyonası toplamı 447, normalize 477). Bu, Türkiye Şampiyonası ve ligi (TPS) için harf tablosunun 5. satırının kullanılması demektir.</p>
+
+  <h3>Harf tablosu (PWCA 2025, Ek A.2.4)</h3>
+  <div class="tbl"><table class="letter" id="lettertable">
+    <tr><th>Seviye \ Derece</th><th>1</th><th>2</th><th>3</th><th>4‑5</th><th>6‑7</th><th>8‑10</th><th>11‑15</th><th>16‑20</th><th>21‑25</th><th>26‑30</th><th>31‑35</th><th>36‑40</th><th>41‑45</th><th>46‑50</th><th>51‑55</th><th>56‑60</th><th>61‑70</th><th>71‑80</th><th>81‑90</th><th>91‑100</th><th>100‑110</th></tr>
+    <tr><td>Son Süper Final</td><td>A</td><td>A</td><td>A</td><td>A</td><td>A</td><td>A</td><td>B</td><td>B</td><td>C</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td></tr>
+    <tr><td>0 · PWC etkinliği</td><td>A</td><td>A</td><td>A</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>1</td><td>A</td><td>A</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>2</td><td>A</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>3 · Pre‑PWC (≥50 pilot)</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>4</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr class="hl"><td>5 · Türkiye Şamp. / TPS</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>6</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>7</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+  </table></div>
+  <p class="muted">Kadın pilotlar için ayrıca "Son Kadın Süper Finali" satırı vardır (1. A, 2. B, 3. C, 4‑5 D, 6‑7 E, 8‑10 F, sonrası X). Kadın pilotlar da seçimde genel klasman sonuçlarıyla değerlendirilir.</p>
+
+  <h3>Değer düşürme kuralları</h3>
+  <ul>
+    <li>Lig dışındaki seçici yarışmalarda birincinin toplam puanı (atılan görevler düşüldükten sonra) <b>1350'nin altındaysa 1 seviye</b>, <b>825'in altındaysa 2 seviye</b> düşürülür. Yani zayıf hava sezonu harfi de düşürür.</li>
+    <li>Tek görev uçulmuş ve kazananın süresi 3 saatten kısa olan yarışmalar 1, 2 saatten kısa olanlar 2 seviye düşer.</li>
+    <li>Pre‑PWC'ler Seviye 3'tür; 50'den az pilot varsa 1, 30'dan az pilot varsa 1 seviye daha düşer.</li>
+    <li>Bir önceki sezonun sonuçları tam değerinde, iki önceki sezon 2 harf (PWC'ler 1 seviye) düşürülmüş sayılır; daha eskisi X olur. Cari sezonun sonuçları (PWC etkinlikleri hariç) seçimde kullanılmaz.</li>
+    <li>Aynı anda hem açık hem ulusal şampiyona olan bir yarışmadan yalnızca daha iyi olan tek sonuç kullanılır.</li>
+    <li>Tüm Dünya Kupası şampiyonları her zaman "AA" ile seçilir. XX olan pilot, wildcard almadıkça etkinlik dolmasa bile seçilmez.</li>
+  </ul>
+  <h3>Süper Final</h3>
+  <p>Süper Final'e harf değil, sezonun PWC sonuçları götürür: yılın en iyi 100 pilotu ve en az 10 kadın pilot seçilir. Her PWC etkinliğinin uçuş kalitesine (Flying Quality, görevlerin Day Quality toplamı) göre ilk 5/10/15 pilot ve ilk 1/2/3 kadın pilot anında seçilir; kalan yerler bloklar hâlinde bekleme listesinden dolar. Tam geçerli bir Pre‑PWC'nin birincisi de Süper Final'e seçilir.</p>
+</section>
+
+<section id="hesap">
+  <h2>Harf hesaplayıcı</h2>
+  <p>Yarışma türünü ve derecenizi seçin; PWCA 2025 tablosuna göre harf çıkar. Değer düşürme uygulanmış bir yarışma için seviyeyi bir veya iki artırın.</p>
+  <div class="calc">
+    <div><label for="lvl">Yarışma / seviye</label>
+      <select id="lvl">
+        <option value="SF">Son Süper Final</option>
+        <option value="0">PWC etkinliği (Seviye 0)</option>
+        <option value="1">Seviye 1 (ör. Fransa şampiyonası)</option>
+        <option value="2">Seviye 2 (ör. İngiltere, Almanya, İtalya, İsviçre)</option>
+        <option value="3">Seviye 3 · Pre‑PWC, ≥50 pilot</option>
+        <option value="4">Seviye 4 · Pre‑PWC 30‑49 pilot veya düşürülmüş</option>
+        <option value="5" selected>Seviye 5 · Türkiye Şampiyonası / TPS</option>
+        <option value="6">Seviye 6 · Türkiye, 1 seviye düşürülmüş</option>
+        <option value="7">Seviye 7 · Türkiye, 2 seviye düşürülmüş</option>
+      </select></div>
+    <div><label for="rank">Derece (genel klasman)</label><input id="rank" type="number" min="1" max="200" value="1"></div>
+    <div class="result" id="out">B</div>
+  </div>
+  <p class="muted" id="hint"></p>
+  <h3>Türkiye için pratik okuma</h3>
+  <div class="grid">
+    <div class="card"><b>Türkiye Şampiyonası (Seviye 5)</b>1. B · 2. C · 3. D · 4‑5. E · 6‑7. F · 8‑10. G · 11‑15. H · 16‑20. I · 21‑25. J · 26‑30. K · 31‑35. L · 36‑40. M · 41‑45. N · 46+. X</div>
+    <div class="card"><b>Türkiye'de Pre‑PWC (Seviye 3, ≥50 pilot)</b>1‑2. A · 3. B · 4‑5. C · 6‑7. D · 8‑10. E · 11‑15. F · 16‑20. G · 21‑25. H · 26‑30. I · 31‑35. J · 36‑40. K · 41‑45. L · 46‑50. M · 51‑55. N</div>
+    <div class="card"><b>PWC etkinliği (Seviye 0)</b>İlk 5 A · 6‑7. B · 8‑10. C · 11‑15. D · 16‑20. E · 21‑25. F · … · 71‑80. N</div>
+  </div>
+  <p>Örnek: Türkiye Şampiyonası'nda 3. (D) ve TPS'de 1. (B) olan bir pilot "BD" ile başvurur. Türkiye'deki bir Pre‑PWC'de ilk 2'ye girmek tek başına "A" getirir; ikinci harf olarak şampiyonadan gelen B eklenince "AB" olur ve çoğu PWC etkinliğine rahatça seçilir. Harfler PWC'de seçilme sırasını belirler; iki harfin ikisi de zayıfsa (ör. "KX") bekleme listesinde kalırsın.</p>
+</section>
+
+<section id="turkiye">
+  <h2>Türkiye: TPS ve Türkiye Şampiyonası</h2>
+  <p>PWCA her ülkeden iki sıralama kabul eder. Türkiye için bunlar <b>Türkiye Şampiyonası</b> (şampiyona) ve <b>TPS</b> (lig karşılığı) sıralamalarıdır. Harfin, bu iki listedeki derecenden Seviye 5 satırına göre çıkar.</p>
+  <h3>TPS nedir? (THSF Mesafe Yarışma Talimatı, Madde 20)</h3>
+  <p>TPS, <b>Türkiye Pilot Sıralaması</b>'nın kısaltmasıdır: Türk pilotların önceden belirlenmiş mesafe yarışmalarında aldıkları puanlarla oluşturulan yıllık başarı sıralaması.</p>
+  <ul>
+    <li>Her yıl Federasyon onayıyla TPS'ye puan veren, süresi <b>en az 4 gün</b> olan <b>en fazla 3 yarışma</b> yapılır. Bunlardan biri Türkiye Şampiyonası'dır.</li>
+    <li>Yarışma puanı olarak <b>FAI'nin her yarışma için ayrı hesapladığı WPRS puanı</b> kullanılır. Yani TPS, WPRS'in Türkiye'ye indirgenmiş hâlidir.</li>
+    <li>Pilotun TPS puanı = bu yarışmalardan aldığı <b>en yüksek 2 WPRS puanının toplamı</b>. Bu toplam büyükten küçüğe sıralanınca TPS listesi çıkar.</li>
+    <li>Sezonda TPS standartlarına uyan 3'ten az yarışma düzenlenirse, yapılan tüm yarışmaların puanları toplanır.</li>
+    <li>Sayılan yarışmalar: Türkiye sınırları içinde Federasyon'un düzenlediği veya onayladığı Türkiye Şampiyonası ve ulusal yarışmalar; CAT‑2 onayı alan ulusal yarışmalar da puan verebilir.</li>
+    <li><b>Sayılmayanlar:</b> yurt dışındaki Pre‑PWC, PWC, Süper Final ve CAT‑1 yarışmaları; Türkiye'de yapılsa bile tüm Türk pilotların eşit katılım hakkı olmayan yarışmalar (PWC etkinlikleri, kontenjanlı yarışmalar).</li>
+    <li>CAT‑2 onayı alınamaz ve WPRS puanı kullanılamazsa, Teknik Kurul'un onayladığı alternatif formülle puanlanır.</li>
+  </ul>
+  <h3>Türkiye Şampiyonası (Madde 19)</h3>
+  <ul>
+    <li>Her yıl düzenlenir, en az 1 yarışmadan oluşur; her yarışma antrenman günü hariç en az 5 gündür. Aynı zamanda TPS'ye puan veren yarışmadır.</li>
+    <li>Katılım için THSF P4 ve üzeri lisans, Bakanlık sporcu lisansı ve deneyim şartı: 40 km üzeri GPS kayıtlı en az 2 doğrusal uçuş, ya da 30 km'lik 2 FAI üçgeni, ya da bir yarışma görevinde uçulmuş 60 km üzeri en az 1 uçuş.</li>
+    <li>Birden fazla ayak varsa pilotun şampiyona puanı tüm ayaklardaki tüm görev puanlarının toplamıdır; skorlama yönteminde discard varsa uygulanır.</li>
+    <li>Yabancı pilotlara açıktır. Aynı organizasyon içinde PWC test yarışması, Türkiye Şampiyonası ayağı ve ulusal yarışma birlikte yapılabilir. PWCA kuralına göre böyle bir yarışmadan pilot yalnızca daha iyi olan tek sonucunu kullanabilir.</li>
+  </ul>
+  <div class="note">THSF belgelerinde "TPS" bazen "Türkiye Paraşüt Serisi" diye okunsa da, Talimat'ın tanımlar maddesinde TPS açıkça <b>Türkiye Pilot Sıralaması</b> olarak tanımlanmıştır. Talimat tarama (resim) PDF olduğu için metin OCR ile okundu; şüphede kaynağa bakın.</div>
+</section>
+
+<section id="milli">
+  <h2>Millî takım kriterleri (mesafe)</h2>
+  <p>THSF Yamaç Paraşütü Mesafe ve Hedef Millî Takımı Seçme Kriterleri (30 Nisan 2026) mesafe takımı için şu kuralı koyar; bir sonraki yılın kadrosu o yılın (1 Ocak‑31 Aralık) Türkiye Şampiyonası ve TPS sonuçlarıyla belirlenir:</p>
+  <div class="grid">
+    <div class="card"><b>Asil kadro</b>Türkiye Şampiyonu doğrudan seçilir. TPS'de ilk 4 erkek ve ilk 1 kadın asil kadroya girer. Şampiyon zaten TPS ilk 4'teyse liste sıradaki pilotla tamamlanır: 5 erkek + 1 kadın ya da 4 erkek + 2 kadın.</div>
+    <div class="card"><b>Yedek kadro</b>TPS'de sıradaki 3 erkek. Bir önceki yılın Türkiye Şampiyonu, o sezonun şampiyonasına katılmışsa yedek kadroya ek olarak dâhil edilir.</div>
+    <div class="card"><b>Zorunluluk</b>Asil veya yedek kadro için Türkiye Şampiyonası'na katılmak şart. TPS ilk 4'teki pilot şampiyonaya katılmamışsa sıradaki pilota geçilir.</div>
+    <div class="card"><b>Gençler (U‑26)</b>Türkiye Şampiyonası gençler klasmanı: ilk 7 erkek + ilk 2 kadın asil, sıradaki 4 pilot yedek.</div>
+  </div>
+  <p>Kadro, Yamaç Paraşütü Teknik Kurulu'nun toplantısında belirlenir ve Yönetim Kurulu onayıyla federasyon sitesinde ilan edilir. Disiplin cezası ve adli sicil şartları da aranır.</p>
+  <h3>Bir sezonu nasıl planlamalı?</h3>
+  <ol>
+    <li><b>Türkiye Şampiyonası'na mutlaka katıl.</b> Hem PWC harfi hem TPS hem millî takım bu yarışmadan geçer.</li>
+    <li><b>TPS'ye puan veren diğer 2 yarışmaya git.</b> En iyi 2 WPRS puanı sayıldığı için üç yarışmadan ikisinde iyi uçmak yeter; üçüncüsü sigorta olur.</li>
+    <li><b>Türkiye'deki Pre‑PWC'yi kaçırma.</b> Seviye 3 olduğu için Türkiye Şampiyonası'ndan iki basamak daha iyi harf verir (ilk 2'ye girene A). TPS'ye sayılmaz ama PWC harfi için en kazançlı yarışmadır.</li>
+    <li><b>WPRS'i kalabalık ve güçlü yarışmalarda büyüt.</b> Ülke puanına da katkı yapar; Türkiye'nin 37. sıradaki puanı doğrudan ilk 4 pilotun puanıdır.</li>
+    <li>Harfler bir sonraki sezon için geçerli, iki sezon sonra 2 harf düşer. PWC'ye kayıt etkinlikten 90 gün önce kapanır; sezon başında tüm etkinliklere birden başvurabilirsin.</li>
+  </ol>
+</section>
+
+<section id="kaynak">
+  <h2>Kaynaklar</h2>
+  <ul>
+    <li><a href="https://pwca.org/storage/4468/PWCA.RULES.2025.FINAL.V2025-01.pdf">PWCA Competition Rules Season 2025</a> (3 Haziran 2025): Bölüm 2.4 katılımcılar, Ek A.2 seçim süreci, A.2.2 seçici yarışmalar, A.2.3 ülke seviyeleri ve 2025 tablosu, A.2.4 harf tablosu, A.3 Süper Final seçimi.</li>
+    <li><a href="https://justacro.com/files/FAI/WPRS_formula_described.pdf">CIVL: The WPRS formula described</a> (rev 3, 2007): Pp, Pq, Pn, Ta, Td tanımları ve sabitler.</li>
+    <li><a href="https://www.fai.org/civl-documents">FAI Sporting Code Section 7 (Common) ve Section 7E (WPRS)</a>: bölüm 14 "The World Pilot Ranking System", ülke sıralaması tanımı.</li>
+    <li><a href="https://civlcomps.org/ranking/paragliding-xc/nations">CIVL Paragliding XC Nations ranking</a> (Kasım 2026 güncellemesi) ve <a href="https://civlcomps.org/info/wprs-frequently-asked-questions">WPRS SSS</a>.</li>
+    <li><a href="https://thsf.org.tr/wp-content/uploads/2026/01/thsf-yamac-parasutu-mesafe-yarisma-talimati.pdf">THSF Yamaç Paraşütü Mesafe Yarışma Talimatı</a>: Madde 6 yarışma türleri, Madde 19 Türkiye Şampiyonası, Madde 20 TPS, Madde 21 kulüp sıralaması.</li>
+    <li><a href="https://thsf.org.tr/wp-content/uploads/2026/05/Yamac-Parasutu-Milli-Takimi-Secme-Kriterleri-300420261348-1.pdf">THSF Yamaç Paraşütü Mesafe ve Hedef Millî Takımı Seçme Kriterleri</a> (30 Nisan 2026): Madde 2.</li>
+    <li><a href="https://pwca.org/events">pwca.org/events</a>: seçim listeleri ve seçici yarışma takvimi.</li>
+  </ul>
+  <p class="muted">Bu sayfa resmi bir belge değildir. PWCA kuralları her sezon güncellenir ve ülke seviye tablosu her sezon yeniden hesaplanır; başvurmadan önce pwca.org'daki güncel kuralları ve THSF'nin güncel talimatlarını kontrol edin.</p>
+</section>
+
+</main>
+<footer>Son güncelleme: 26 Kasım 2026.</footer>
+
+<script>
+(function(){
+  var buckets=[[1,1],[2,2],[3,3],[4,5],[6,7],[8,10],[11,15],[16,20],[21,25],[26,30],[31,35],[36,40],[41,45],[46,50],[51,55],[56,60],[61,70],[71,80],[81,90],[91,100],[101,110]];
+  var rows={
+    "SF":"AAAAAABBCCDEFGHIJKLMN",
+    "0":"AAAAABCDEFGHIJKLMNXXX",
+    "1":"AAAABCDEFGHIJKLMNXXXX",
+    "2":"AAABCDEFGHIJKLMNXXXXX",
+    "3":"AABCDEFGHIJKLMNXXXXXX",
+    "4":"ABCDEFGHIJKLMNXXXXXXX",
+    "5":"BCDEFGHIJKLMNXXXXXXXX",
+    "6":"CDEFGHIJKLMNXXXXXXXXX",
+    "7":"DEFGHIJKLMNXXXXXXXXXX"
+  };
+  var lvl=document.getElementById('lvl'),rank=document.getElementById('rank'),out=document.getElementById('out'),hint=document.getElementById('hint');
+  function calc(){
+    var r=parseInt(rank.value,10);
+    if(!(r>=1)){out.textContent='–';hint.textContent='';return;}
+    var row=rows[lvl.value],i=-1;
+    for(var k=0;k<buckets.length;k++){if(r>=buckets[k][0]&&r<=buckets[k][1]){i=k;break;}}
+    var L=i<0?'X':row.charAt(i);
+    out.textContent=L;
+    hint.textContent=L==='X'?'Bu derece seçim için harf vermez; wildcard dışında seçilmezsin.':'Bu harf, bir sonraki sezon PWC başvurularında iki harfinden biri olarak kullanılır.';
+  }
+  lvl.addEventListener('change',calc);rank.addEventListener('input',calc);calc();
+})();
+</script>
+</body>
+</html>
