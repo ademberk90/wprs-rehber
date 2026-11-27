@@ -55,15 +55,22 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
   .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
   .card b{display:block;margin-bottom:4px}
-  .big{font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1.2}
+  .big{font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1.2;display:block}
   .calc{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
   .calc label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
   select,input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
   .result{display:flex;align-items:center;justify-content:center;min-width:90px;height:44px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:700 1.6rem var(--mono)}
   .muted{color:var(--muted);font-size:.9rem}
   .rank{list-style:none;padding:0;margin:0 0 12px}
-  .rank li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0}
-  .rank li span:last-child{font-family:var(--mono)}
+  .rank li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:5px 0}
+  .rank li span:last-child{font-family:var(--mono);white-space:nowrap}
+  .chart{width:100%;max-width:760px;height:auto;display:block;margin:8px auto}
+  .chart text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
+  .chart .ax{stroke:var(--line)}
+  .chart .ln{stroke:var(--accent);stroke-width:2.5;fill:none}
+  .chart .gap{stroke:var(--muted);stroke-width:2;stroke-dasharray:5 5;fill:none}
+  .chart .pt{fill:var(--accent)}
+  .chart .lbl{font-size:12px;fill:var(--muted)}
   footer{max-width:960px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);font-size:.88rem}
   a{color:var(--accent)}
   @media (max-width:640px){.calc{grid-template-columns:1fr 1fr}.result{grid-column:1/-1}}
@@ -83,6 +90,7 @@
   <a href="#fark">PWC ve WPRS farkı</a>
   <a href="#pwc">PWC harfi</a>
   <a href="#hesap">Harf hesaplayıcı</a>
+  <a href="#cutoff">Son kabul harfleri</a>
   <a href="#dusurme">Değer düşürme</a>
   <a href="#superfinal">Süper Final</a>
   <a href="#turkiye">TPS ve Şampiyona</a>
@@ -102,8 +110,8 @@
   </ul>
   <div class="grid">
     <div class="card"><b>Ne sayılır?</b>Son 3 yıl içindeki yarışmalarından <b>en iyi 4 sonucun</b> toplamı pilotun puanıdır.</div>
-    <div class="card"><b>Zamanla erir</b>Her yarışmanın puanı bitiş tarihinden itibaren S‑eğrisiyle azalır; 1.5 yılda yarıya iner, 3 yıl (1096 gün) sonunda sıfırlanır.</div>
-    <div class="card"><b>Yarışmanın gücü</b>Kazananın puanı yarışmanın gücüne göre değişir. Teorik tavan 120 puandır: katılımcı sayısı faktörü ortalamanın %20 üstüne kadar bonus verir. Örnek: Trofeo Montegrappa 2026'da 130 pilot, 5 görev, Pq 0.952 ile birinci 114.2 puan aldı (zaman aşınmasıyla 112.6). Küçük bir ulusal yarışmanın birincisi 20‑30 puanda kalabilir.</div>
+    <div class="card"><b>Zamanla erir</b>Her yarışmanın puanı bitiş tarihinden itibaren <a href="https://justacro.com/files/FAI/WPRS_formula_described.pdf">S‑eğrisiyle</a> azalır; 1.5 yılda yarıya iner, 3 yıl (1096 gün) sonunda sıfırlanır.</div>
+    <div class="card"><b>Yarışmanın gücü</b>Kazananın puanı yarışmanın gücüne göre değişir. Teorik tavan 120 puandır: katılımcı sayısı faktörü ortalamanın %20 üstüne kadar bonus verir. Örnek: Trofeo Montegrappa 2026'da birinci 114.2 puan aldı. Küçük bir ulusal yarışmanın birincisi 20‑30 puanda kalabilir.</div>
     <div class="card"><b>CIVL ID şart</b>Sonuçların sıralamaya işlenmesi için pilotun CIVL ID'si olmalı; PWC'ye kayıt için de zorunlu.</div>
   </div>
   <p class="muted">Sonuçlar organizatör gönderip CIVL yarışma koordinatörü onayladıktan sonra işlenir. Biten ayın yarışması onaydan sonraki gün sıralamaya eklenir. Formülün ayrıntısı <a href="#formul">sayfanın sonunda</a>.</p>
@@ -114,7 +122,7 @@
   <p>CIVL ayrıca bir <b>Nations</b> (ülkeler) sıralaması yayınlar. Ülke puanı, o ülkenin <b>en iyi 4 pilotunun</b> bireysel WPRS puanlarının toplamıdır; başka hiçbir şey sayılmaz. Pilotun "ülkesi", FAI sportif lisansındaki ülkedir; vatandaşlık veya ikamet değil.</p>
   <h3>Türkiye örneği (CIVL sıralaması, Kasım 2026)</h3>
   <div class="grid">
-    <div class="card"><b>Türkiye</b><span class="big">37.</span>88 ülke arasında</div>
+    <div class="card"><b>Türkiye</b><span class="big">37.</span><span>88 ülke arasında</span></div>
     <div class="card"><b>Sayılan 4 pilot</b>
       <ul class="rank" style="margin-top:4px">
         <li><span>Adem Berk Aksoy</span><span>187.6</span></li>
@@ -130,18 +138,18 @@
       </ul>
       <a href="https://civlcomps.org/ranking/paragliding-xc/nations?ranking_id=1954">Tam liste: CIVL ülke sıralaması</a></div>
   </div>
-  <div class="note">Dikkat: CIVL'in bu ülke sıralaması ile PWCA'nın aşağıda anlatılan <b>Nation Level</b> (ülke seviyesi) tablosu farklı şeylerdir. CIVL sıralaması WPRS puanlarından, PWCA ülke seviyesi ise Dünya Kupası ve Dünya Şampiyonası derecelerinden hesaplanır.</div>
+  <div class="note">Dikkat: CIVL'in bu ülke sıralaması ile PWCA'nın aşağıda anlatılan <b>Nation Level</b> (ülke seviyesi) tablosu farklı şeylerdir. CIVL sıralaması WPRS puanlarından, PWCA ülke seviyesi ise Dünya Kupası (PWC) ve Dünya Şampiyonası derecelerinden hesaplanır.</div>
 </section>
 
 <section id="ulke-artir">
   <h2>Ülke puanı nasıl artırılır?</h2>
   <p>Ülke puanı = en iyi 4 pilotun puanı. Her pilotun puanı da son 3 yıldaki en iyi 4 yarışmasının toplamı. Yani ülke puanı aslında <b>4 pilot × 4 kaliteli sonuç = 16 iyi yarışma sonucuna</b> dayanır.</p>
   <ol>
-    <li><b>En az 4 kaliteli yarışmaya git.</b> Bir pilotun puanı 4 sonuçtan oluştuğu için yılda 1‑2 yarışma uçan pilot ülkeye tam katkı veremez. 4 sonucu dolduran ve her yıl yenileyen pilot, 3 yıllık aşınmayı da dengeler.</li>
-    <li><b>Kalabalık ve güçlü yarışmaları seç.</b> Puanı belirleyen üç şey: yarışmadaki pilotların dünya sıralaması (Pq), pilot sayısı (Pn) ve en az 3 geçerli görev (Ta). 120+ pilotlu, güçlü kadrolu bir Avrupa yarışmasında 40. olmak, 40 pilotlu ulusal yarışmada birinci olmaktan fazla puan getirebilir.</li>
-    <li><b>Puan sıralamaya göre değil, puan farkına göre dağılır.</b> Birincinin puanına yakın bitirmek önemlidir; görev kaçırmak (sıfır çekmek) pilot puanını hızla düşürür.</li>
-    <li><b>Dört pilotun hepsi önemli.</b> Ülke puanı tek bir yıldız pilota değil, dördüncü pilotun puanına da bağlı. Türkiye'de 4. pilotun puanı (126.5) 1. pilotun üçte ikisi; 4. pilotun bir güçlü yarışma eklemesi ülkeyi birkaç basamak yükseltir.</li>
-    <li><b>Zaman aşınmasını takip et.</b> 1.5 yıl önceki sonuç yarı değerinde sayılır. Her sezon en az 2 yeni güçlü sonuç almayan pilotun puanı erir ve ülke puanından düşer.</li>
+    <li><b>En az 4 kaliteli yarışmaya git.</b> Bir pilotun puanı 4 sonuçtan oluştuğu için yılda 1‑2 yarışma uçan pilot ülkeye tam katkı veremez.</li>
+    <li><b>Kalabalık ve güçlü yarışmaları seç.</b> Puanı belirleyen üç şey: yarışmadaki pilotların dünya sıralaması, pilot sayısı ve en az 3 geçerli task. 120+ pilotlu, güçlü kadrolu bir Avrupa yarışmasında 40. olmak, 40 pilotlu ulusal yarışmada birinci olmaktan fazla puan getirebilir.</li>
+    <li><b>Kaçıncı olduğun değil, birinciye ne kadar yakın bitirdiğin sayılır.</b> WPRS puanı yarışma puanından türetilir: birincinin yarışma puanı 1.0, sonuncununki 0.0 kabul edilir ve sen aradaki orana göre puan alırsın. Örnek: birinci 4000, sonuncu 200 puanla bitirmişse 3800 puanla 10. olan pilot 0.95 oranla neredeyse birinci kadar WPRS puanı alır. Buna karşılık bir task'ta sıfır çekip 3000'de kalan pilot 0.74'e düşer; tek kötü gün, sıralamadaki birkaç basamaktan çok daha fazla puan kaybettirir.</li>
+    <li><b>Dört pilot da aynı ağırlıkta.</b> Ülke puanı toplam olduğu için 1. pilotun 30 puan artırması ile 4. pilotun 30 puan artırması ülkeye aynı katkıyı yapar. Türkiye'de 4. pilot 126.5 puanda; bu pilotun 60‑70 puanlık bir güçlü yarışma sonucu eklemesi ülke puanını tek başına 60‑70 artırır ve Türkiye'yi birkaç basamak yükseltir.</li>
+    <li><b>Dört sonucun hepsi erir, sürekli yenilenmeli.</b> Puan, 4 sonucun toplamı olduğu ve her biri ayrı ayrı zamanla eridiği için 2 yeni sonuç eklemek toplamı korumaz; diğer 2 sonuç erimeye devam eder. 1 yıl önceki sonuç yaklaşık %80, 1.5 yıl önceki %50, 2 yıl önceki %20 değerindedir. Puanı sabit tutmanın yolu, sayılan 4 sonucun hepsinin mümkün olduğunca taze olmasıdır; pratikte her yıl 4 kaliteli yarışma uçup eski sonuçları yenileriyle değiştirmek.</li>
   </ol>
   <p class="muted">Pilot sayısının (Türkiye'de 200'ün üzerinde sıralı pilot var) ülke puanına doğrudan bir etkisi yoktur.</p>
 </section>
@@ -154,7 +162,7 @@
     <tr><td>Ne işe yarar?</td><td>Dünya pilot ve ülke sıralaması; Kategori 1 şampiyonalarda millî takım kontenjanları, THSF'de TPS puanı</td><td>Yalnızca PWC etkinliklerine kimin seçileceğini belirler</td></tr>
     <tr><td>Hangi yarışmalar sayılır?</td><td>Tüm FAI onaylı yarışmalar (Kat 1 ve Kat 2, PWC dahil)</td><td>Yalnızca PWCA'nın "seçici" saydığı yarışmalar: PWC'ler, ulusal şampiyona ve lig, Pre‑PWC, kabul edilen açık yarışmalar</td></tr>
     <tr><td>Ölçü birimi</td><td>Ondalıklı puan (ör. 187.6)</td><td>Harf (A en iyi … N, altı X)</td></tr>
-    <tr><td>Kaç sonuç sayılır?</td><td>Son 3 yılın en iyi 4 sonucu, zamanla aşınır</td><td>Önceki sezonun en iyi 2 harfi; iki sezon öncesi 2 harf düşürülür, daha eskisi X</td></tr>
+    <tr><td>Kaç sonuç sayılır?</td><td>Son 3 yılın en iyi 4 sonucu, zamanla aşınır</td><td>Bir önceki sezonun en iyi 2 harfi. İki sezon önceki harfler 2 basamak düşürülerek sayılır (ör. C → E), daha eskisi X</td></tr>
     <tr><td>Sonuç nasıl değerlenir?</td><td>Puan farkıyla: birinciye yakınlık</td><td>Derece ile: yarışmanın seviyesi ve kaçıncı olduğun</td></tr>
     <tr><td>Ülke faktörü</td><td>Ülke sıralaması = en iyi 4 pilotun puan toplamı</td><td>Ülke seviyesi (1‑7), ulusal yarışmadaki derecenin hangi harfe dönüşeceğini belirler</td></tr>
   </table></div>
@@ -170,7 +178,7 @@
     <li>Harfi veren yarışmalar: tüm PWC etkinlikleri ve Süper Final (Seviye 0); ulusal şampiyonalar, ulusal ligler, açık ulusal şampiyonalar, Pre‑PWC'ler, Asya Turu ve PWCA'nın kabul ettiği diğer uluslararası açık yarışmalar (Class 1).</li>
     <li>Her ülke <b>iki sıralama</b> gönderebilir: genelde <b>şampiyona</b> ve <b>lig</b>. Türkiye için bunlar Türkiye Şampiyonası ve TPS'dir. Böylece her ülkenin yarışma pilotu en az iki harf alabilir.</li>
     <li>Yarışmanın PWCA takviminde önceden duyurulması ve sonuçların PWCA ofisine gönderilmesi şart; CCC kanatları dışlayan (seri sınıf / spor sınıfı) yarışmalar kabul edilmez.</li>
-    <li>Harfler PWCA hesabında kendin beyan edersin ("declare results"). Kayıt kapanışından sonra beyan edilen harf 50 € ücretle sayılır.</li>
+    <li>Harfleri PWCA hesabında kendin beyan edersin ("declare results"). Kayıt kapanışından sonra beyan edilen harf 50 € ücretle sayılır.</li>
   </ul>
   <h3>Başvuru ve seçim neye göre yapılır?</h3>
   <ol>
@@ -179,9 +187,8 @@
     <li>90 gün kala liste bu sıraya göre doldurulur, seçilenlere e‑posta gider. Seçilen pilot <b>5 gün içinde</b> ödeme yapmazsa (2 gün ek süre + 20 €) yeri bekleme listesindeki ilk pilota geçer. Döngü liste dolana kadar tekrarlanır.</li>
     <li>Yerlerin en az <b>%10'u kadın pilotlara</b> ayrılır; kadın pilotlar da genel klasman sonuçlarıyla değerlendirilir.</li>
     <li>Eşitlikte daha önce PWC uçmamış pilot, hâlâ eşitse daha genç pilot öne geçer.</li>
-    <li>Sezon içinde PWC'de iyi uçup harfini yükseltirsen, talebinle yeni harfin kullanılır ve bekleme listesinin başına geçersin. Tüm Dünya Kupası şampiyonları her zaman "AA" ile seçilir.</li>
     <li>Yeterli harfi olmayan pilot yalnızca organizatör/PWCA wildcard'ı veya (2026'da yeni) <b>Exemption Review Committee</b> kararıyla girebilir; bunlar en son sırada değerlendirilir.</li>
-    <li>Seçim listeleri <a href="https://pwca.org/events">pwca.org/events</a> altında herkese açık izlenir. Etkinlik ücreti 310 €, Süper Final 425 €.</li>
+    <li>Seçim listeleri <a href="https://pwca.org/events">pwca.org/events</a> altında herkese açık izlenir. 2026 kurallarına göre etkinlik ücreti 310 €, Süper Final 425 €; bu ücretler sezondan sezona değişebilir.</li>
   </ol>
 
   <h3>Ülke seviyesi (Nation Level 1‑7)</h3>
@@ -190,16 +197,32 @@
     <li>Önceki sezonun PWC etkinliklerinde puan alan <b>en iyi 3 pilotun dereceleri</b> toplanır (ağırlık 2).</li>
     <li>Son <b>FAI Dünya Şampiyonası</b>'ndaki en iyi 3 pilotun dereceleri toplanır (ağırlık 1).</li>
     <li>3 pilotu olmayan ülkede boşluk, "o yarışmadaki pilot sayısı + 1" ile doldurulur (PWC'de sezonun en kalabalık etkinliği baz alınır).</li>
-    <li>Toplam 1000 üzerinden normalize edilir. Dünya Şampiyonası'na PWC'den daha az pilot götüren ülkeye eksik pilot başına 50 puan ceza eklenir.</li>
-    <li>Tablo her sezon sonunda güncellenir; 2026 sezonu eşikleri: Seviye 1: 0‑100 · 2: 101‑155 · 3: 156‑225 · 4: 226‑315 · <b>5: 316‑430</b> · 6: 431‑795 · 7: 796‑1000.</li>
+    <li>Dünya Şampiyonası'na PWC'den daha az pilot götüren ülkeye eksik pilot başına 50 puan ceza eklenir.</li>
+    <li>Toplam 1000 üzerinden normalize edilir ve seviye eşiklerine bakılır. Tablo her sezon sonunda güncellenir.</li>
   </ul>
+  <p><b>2026 sezonu seviye eşikleri</b> (normalize puan):</p>
+  <ul class="rank" style="max-width:360px">
+    <li><span>Seviye 1</span><span>0 – 100</span></li>
+    <li><span>Seviye 2</span><span>101 – 155</span></li>
+    <li><span>Seviye 3</span><span>156 – 225</span></li>
+    <li><span>Seviye 4</span><span>226 – 315</span></li>
+    <li><span><b>Seviye 5</b></span><span><b>316 – 430</b></span></li>
+    <li><span>Seviye 6</span><span>431 – 795</span></li>
+    <li><span>Seviye 7</span><span>796 – 1000</span></li>
+  </ul>
+  <p><b>2026 sezonu ülke tablosu</b> (2025 sonuçlarından, normalize puanlarla):</p>
   <div class="tbl"><table>
-    <tr><th>Seviye</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
-    <tr><td>2026 sezonu ülkeler (2025 tablosu)</td><td>FRA 11, ESP 77, GBR 100</td><td>SUI 127, POL 135, USA 142, SLO 143, ITA 153</td><td>MKD 176, ROU 181, BRA 198, GER 203, KOR 223, KAZ 223</td><td>CZE 239, CHN 256, HUN 270, AUS 270, AUT 287, IRI 293, JPN 304, NOR 314</td><td><b>TUR 321</b>, POR 377, MEX 389</td><td>CRO 459, HKG 508, SVK 557, VIE, TPE, GRE, CHI, IND, UKR, NZL, ARM, BEL, SWE, FIN, ISL</td><td>IRL 806 … BIH 1000</td></tr>
+    <tr><th>Seviye</th><th>Ülkeler</th></tr>
+    <tr><td>1</td><td>FRA 11 · ESP 77 · GBR 100</td></tr>
+    <tr><td>2</td><td>SUI 127 · POL 135 · USA 142 · SLO 143 · ITA 153</td></tr>
+    <tr><td>3</td><td>MKD 176 · ROU 181 · BRA 198 · GER 203 · KOR 223 · KAZ 223</td></tr>
+    <tr><td>4</td><td>CZE 239 · CHN 256 · HUN 270 · AUS 270 · AUT 287 · IRI 293 · JPN 304 · NOR 314</td></tr>
+    <tr class="trrow"><td>5</td><td>TUR 321 · POR 377 · MEX 389</td></tr>
+    <tr><td>6</td><td>CRO 459 · HKG 508 · SVK 557 · VIE 572 · TPE 599 · GRE 605 · CHI 701 · IND 701 · UKR 705 · NZL 727 · ARM 741 · BEL 761 · SWE 774 · FIN 777 · ISL 793</td></tr>
+    <tr><td>7</td><td>IRL 806 · THA 809 · UAE 811 · MDA 815 · LTU 815 · ECU 828 · IVB 846 · CAN 862 · TJK 871 · COL 872 · ARG 876 · SRB 889 · NED 897 · PHI 898 · RSA 939 · ISR 946 · EST 946 · SGP 952 · VEN 956 · KOS 972 · LUX 996 · BUL 998 · BIH 1000</td></tr>
   </table></div>
 
   <h3>Türkiye'nin 2026 seviyesi nereden geliyor?</h3>
-  <p>2025 ülke tablosunda Türkiye: PWC toplamı <b>49</b>, FAI toplamı <b>315</b>, ham toplam 413, normalize <b>321</b> → <b>Seviye 5</b>. Seviye 4 sınırı 315; Türkiye 6 puanla Seviye 4'ü kaçırdı.</p>
   <div class="grid">
     <div class="card"><b>PWC 2025: 49 = 11 + 17 + 21</b>
       <ul class="rank" style="margin-top:4px">
@@ -213,41 +236,67 @@
         <li><span>Ferdi Toy</span><span>77.</span></li>
         <li><span>Yasir Demirtaş</span><span>110.</span></li>
         <li><span>3. pilot yok → boşluk: pilot sayısı + 1</span><span>128</span></li>
-      </ul>
-      <span class="muted">Türkiye Dünya Şampiyonası'na 2 pilot götürdüğü için (PWC'de 3 pilot sayıldı) 50 puan ceza da uygulandı.</span></div>
+      </ul></div>
   </div>
-  <p>Ders: Dünya Şampiyonası'na tam 3 pilot götürmek ve orada 100'ün altında bitirmek, Türkiye'yi Seviye 4'e çıkarır; o zaman Türkiye Şampiyonası birincisi B yerine A alır.</p>
+  <p><b>Normalize puanın hesabı</b> (PWCA tablosundaki sayılarla birebir tutar):</p>
+  <ul class="rank" style="max-width:560px">
+    <li><span>Ham toplam = 2 × PWC + FAI = 2 × 49 + 315</span><span>413</span></li>
+    <li><span>Ceza: Dünya Şampiyonası'na 2 pilot gitti, PWC'de 3 pilot sayıldı → 1 eksik pilot × 50</span><span>− 50</span></li>
+    <li><span>Cezalı toplam</span><span>363</span></li>
+    <li><span>Tablodaki en kötü ham toplam (BIH: 2 × 377 + 378 = 1132) 1000 kabul edilir → 363 / 1132 × 1000</span><span>320.7</span></li>
+    <li><span><b>Normalize puan</b></span><span><b>321</b></span></li>
+    <li><span>Seviye 5 aralığı 316‑430 → <b>Seviye 5</b> (Seviye 4 sınırı 315, 6 puan farkla kaçtı)</span><span></span></li>
+  </ul>
+  <p class="muted">Aynı hesap diğer ülkelerde de tutar: Kazakistan 2 × 25 + 303 = 353, Dünya Şampiyonası'na 1 pilot götürdüğü için 2 eksik pilot × 50 = 100 ceza, 253 / 1132 × 1000 = 223. Ceza olmasaydı Türkiye 413 / 1132 × 1000 = 365 olurdu; yani ceza Türkiye'ye 44 normalize puana mal oldu.</p>
+  <p><b>Çıkarım:</b> Dünya Şampiyonası'na tam 3 pilot götürmek cezayı sıfırlar; üçüncü pilot 128 yerine örneğin 100. bitirirse FAI toplamı 287'ye iner ve Türkiye Seviye 4'e çıkar. O zaman Türkiye Şampiyonası birincisi B yerine A alır.</p>
 
   <h3>Türkiye'nin PWCA ülke seviyesi, yıllara göre</h3>
-  <div class="tbl"><table>
-    <tr><th>Sezon</th><th>Tablo yılı</th><th>Seviye</th><th>PWC toplamı</th><th>FAI toplamı</th><th>Ülke puanı</th><th>O yılın seviye eşikleri</th></tr>
-    <tr><td>2018</td><td>2017</td><td><b>4</b></td><td>85 (3 pilot)</td><td>430 (1 pilot)</td><td>393</td><td>1: 0‑49 · 2: 50‑149 · 3: 150‑299 · 4: 300‑599 · 5: 600‑749 · 6: 750‑899 · 7: 900+</td></tr>
-    <tr><td>2019</td><td>2018</td><td colspan="5" class="muted">Belge çevrimiçi değil (PWCA eski arşivi kapalı)</td></tr>
-    <tr><td>2020</td><td>2019</td><td colspan="5" class="muted">Belge çevrimiçi değil; 2020 sezonu pandemi nedeniyle büyük ölçüde iptal</td></tr>
-    <tr><td>2021</td><td>2020</td><td><b>3</b></td><td>93 (3 pilot)</td><td>453 (0 pilot)</td><td>371</td><td>1: 0‑69 · 2: 70‑199 · 3: 200‑499 · 4: 500‑699 · 5: 700‑849 · 6: 850‑899 · 7: 900‑1000</td></tr>
-    <tr><td>2022</td><td>2021</td><td colspan="5" class="muted">Belge çevrimiçi değil</td></tr>
-    <tr><td>2023</td><td>2022</td><td><b>3</b></td><td>48 (3 pilot)</td><td>453 (0 pilot)</td><td>293</td><td>1: 0‑100 · 2: 101‑260 · 3: 261‑400 · 4: 401‑500 · 5: 501‑730 · 6: 731‑870 · 7: 871‑1000</td></tr>
-    <tr><td>2024</td><td>2023</td><td colspan="5" class="muted">Belge çevrimiçi değil (old.pwca.events kapalı)</td></tr>
-    <tr><td>2025</td><td>2024</td><td><b>5</b></td><td>81</td><td>447</td><td>477</td><td>1: 0‑10 · 2: 11‑90 · 3: 91‑250 · 4: 251‑390 · 5: 391‑560 · 6: 561‑750 · 7: 751‑1000</td></tr>
-    <tr class="trrow"><td>2026</td><td>2025</td><td>5</td><td>49</td><td>315</td><td>321</td><td>1: 0‑100 · 2: 101‑155 · 3: 156‑225 · 4: 226‑315 · 5: 316‑430 · 6: 431‑795 · 7: 796‑1000</td></tr>
-  </table></div>
-  <p class="muted">Eşikler her yıl yeniden belirlendiği için seviyeler yıllar arasında birebir karşılaştırılamaz; 2021 ve 2023'te Türkiye Dünya Şampiyonası'na hiç pilot göndermediği hâlde (FAI 453 = tam ceza) daha gevşek eşikler sayesinde Seviye 3'te kalmıştı. 2025'ten itibaren eşikler sıkılaştı.</p>
+  <svg class="chart" viewBox="0 0 760 300" role="img" aria-label="Türkiye'nin PWCA ülke seviyesi 2018-2026">
+    <!-- y: level 1 (top, y=40) .. 7 (bottom, y=250); x: 2018..2026 -> 80..700 -->
+    <g class="ax" stroke-width="1">
+      <line x1="60" y1="40" x2="700" y2="40"/><line x1="60" y1="75" x2="700" y2="75"/><line x1="60" y1="110" x2="700" y2="110"/>
+      <line x1="60" y1="145" x2="700" y2="145"/><line x1="60" y1="180" x2="700" y2="180"/><line x1="60" y1="215" x2="700" y2="215"/><line x1="60" y1="250" x2="700" y2="250"/>
+    </g>
+    <g class="lbl" text-anchor="end">
+      <text x="50" y="44">Seviye 1</text><text x="50" y="79">Seviye 2</text><text x="50" y="114">Seviye 3</text><text x="50" y="149">Seviye 4</text>
+      <text x="50" y="184">Seviye 5</text><text x="50" y="219">Seviye 6</text><text x="50" y="254">Seviye 7</text>
+    </g>
+    <g class="lbl" text-anchor="middle">
+      <text x="80" y="275">2018</text><text x="157" y="275">2019</text><text x="235" y="275">2020</text><text x="312" y="275">2021</text><text x="390" y="275">2022</text>
+      <text x="467" y="275">2023</text><text x="545" y="275">2024</text><text x="622" y="275">2025</text><text x="700" y="275">2026</text>
+    </g>
+    <!-- 2018 L4 (80,145) ; 2021 L3 (312,110) ; 2023 L3 (467,110) ; 2025 L5 (622,180) ; 2026 L5 (700,180) -->
+    <polyline class="gap" points="80,145 312,110"/>
+    <polyline class="gap" points="312,110 467,110"/>
+    <polyline class="gap" points="467,110 622,180"/>
+    <polyline class="ln" points="622,180 700,180"/>
+    <g class="pt">
+      <circle cx="80" cy="145" r="7"/><circle cx="312" cy="110" r="7"/><circle cx="467" cy="110" r="7"/><circle cx="622" cy="180" r="7"/><circle cx="700" cy="180" r="7"/>
+    </g>
+    <g font-size="13" font-weight="600" text-anchor="middle">
+      <text x="80" y="130">4 · 393 p</text><text x="312" y="95">3 · 371 p</text><text x="467" y="95">3 · 293 p</text><text x="622" y="205">5 · 477 p</text><text x="700" y="205">5 · 321 p</text>
+    </g>
+    <g class="lbl" text-anchor="middle" font-style="italic">
+      <text x="157" y="60">belge yok</text><text x="235" y="60">belge yok</text><text x="390" y="60">belge yok</text><text x="545" y="60">belge yok</text>
+    </g>
+  </svg>
+  <p class="muted">Noktaların yanındaki sayı o yılın ülke puanıdır. 2019, 2020, 2022 ve 2024 sezonları için belge çevrimiçi değil (PWCA eski arşivi old.pwca.events kapalı); 2020 sezonu ayrıca pandemi nedeniyle büyük ölçüde iptal edildi. Kesikli çizgiler bu boşlukları atlar. Seviye eşikleri her yıl yeniden belirlendiği için seviyeler yıllar arasında birebir karşılaştırılamaz: 2021 ve 2023'te Türkiye Dünya Şampiyonası'na hiç pilot göndermediği hâlde (FAI 453 = tam ceza) o yılların daha gevşek eşikleri (Seviye 3 = 200‑499 ve 261‑400) sayesinde Seviye 3'te kalmıştı. 2025'ten itibaren eşikler sıkılaştı.</p>
 
   <h3>Harf tablosu (PWCA 2026, Ek A.2.4)</h3>
-  <p>2026 kurallarıyla 4‑7. seviye satırları değişti: düşük seviyelerde harfler artık daha hızlı düşüyor (ör. Seviye 5'te 8‑10. derece G değil H alıyor).</p>
+  <p>Satırlar yarışmanın seviyesi, sütunlar genel klasmandaki derece. 2026 kurallarıyla 4‑7. seviye satırları değişti: düşük seviyelerde harfler artık daha hızlı düşüyor.</p>
   <div class="tbl"><table class="letter" id="lettertable">
     <tr><th>Seviye \ Derece</th><th>1</th><th>2</th><th>3</th><th>4‑5</th><th>6‑7</th><th>8‑10</th><th>11‑15</th><th>16‑20</th><th>21‑25</th><th>26‑30</th><th>31‑35</th><th>36‑40</th><th>41‑45</th><th>46‑50</th><th>51‑55</th><th>56‑60</th><th>61‑70</th><th>71‑80</th><th>81‑90</th><th>91‑100</th><th>100‑110</th></tr>
     <tr><td>Son Süper Final</td><td>A</td><td>A</td><td>A</td><td>A</td><td>A</td><td>A</td><td>B</td><td>B</td><td>C</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td></tr>
-    <tr><td>0 · PWC etkinliği</td><td>A</td><td>A</td><td>A</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td></tr>
-    <tr><td>1</td><td>A</td><td>A</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
-    <tr><td>2</td><td>A</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
-    <tr><td>3 · Pre‑PWC (≥50 pilot)</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
-    <tr><td>4</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>J</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
-    <tr class="trrow"><td>5 · Türkiye seviyesi</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>H</td><td>J</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
-    <tr><td>6</td><td>B</td><td>C</td><td>D</td><td>E</td><td>G</td><td>I</td><td>K</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
-    <tr><td>7</td><td>B</td><td>D</td><td>F</td><td>I</td><td>K</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>Seviye 0 · PWC etkinliği</td><td>A</td><td>A</td><td>A</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>Seviye 1</td><td>A</td><td>A</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>Seviye 2</td><td>A</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>Seviye 3 · Pre‑PWC (≥50 pilot)</td><td>A</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>Seviye 4</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>J</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr class="trrow"><td>Seviye 5 · Türkiye seviyesi</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>H</td><td>J</td><td>L</td><td>M</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>Seviye 6</td><td>B</td><td>C</td><td>D</td><td>E</td><td>G</td><td>I</td><td>K</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    <tr><td>Seviye 7</td><td>B</td><td>D</td><td>F</td><td>I</td><td>K</td><td>N</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
   </table></div>
-  <p class="muted">Kadın pilotlar için ayrıca "Son Kadın Süper Finali" satırı vardır (1. A, 2. B, 3. C, 4‑5 D, 6‑7 E, 8‑10 F, sonrası X).</p>
+  <p class="muted">Okuma örnekleri: Seviye 2 bir ülkenin (ör. İsviçre) şampiyonasında 4. olan pilot B alır; aynı derece Seviye 5'teki Türkiye Şampiyonası'nda E, Seviye 7'de I eder. Bir PWC etkinliğinde 30. olan F alır; Türkiye'de düzenlenen 50+ pilotlu bir Pre‑PWC'de 30. olan I alır. Kadın pilotlar için ayrıca "Son Kadın Süper Finali" satırı vardır (1. A, 2. B, 3. C, 4‑5 D, 6‑7 E, 8‑10 F, sonrası X).</p>
 </section>
 
 <section id="hesap">
@@ -327,16 +376,34 @@
   <p>Örnek: Türkiye Şampiyonası'nda 3. (D) ve TPS'de 1. (B) olan bir pilot "BD" ile başvurur. Türkiye'deki bir Pre‑PWC'de ilk 2'ye girmek tek başına "A" getirir; ikinci harf olarak şampiyonadan gelen B eklenince "AB" olur ve çoğu PWC etkinliğine rahatça seçilir. İki harf de zayıfsa (ör. "MX") bekleme listesinde kalırsın.</p>
 </section>
 
+<section id="cutoff">
+  <h2>Son kabul alan harfler (2026 sezonu PWC etkinlikleri)</h2>
+  <p>Her etkinliğin seçim listesinde en son kabul alan pilotun iki harfi, o etkinliğin fiilî "giriş eşiğidir". Liste pwca.org'daki etkinlik sayfasının "Selection List" bölümünde yayınlanır ve yalnızca tarayıcıda yüklenir.</p>
+  <div class="tbl"><table>
+    <tr><th>Etkinlik</th><th>Tarih</th><th>Son kabul alan harfler</th><th>Bekleme listesi ilk pilot</th></tr>
+    <tr><td>PWC Kazakistan, Tekeli 2026</td><td>2026</td><td>—</td><td>—</td></tr>
+    <tr><td>PWC İtalya, Gemona 2026</td><td>2026</td><td>—</td><td>—</td></tr>
+    <tr><td>PWC Bulgaristan, Sopot 2026</td><td>2026</td><td>—</td><td>—</td></tr>
+    <tr><td>PWC Brezilya, Baixo Guandu 2026</td><td>2026</td><td>—</td><td>—</td></tr>
+    <tr><td>PWC Hindistan, Panchgani 2027 (Season 2026)</td><td>14‑21 Şubat 2027</td><td>—</td><td>—</td></tr>
+    <tr><td>PWC İspanya, Pegalajar 2027 (Season 2026)</td><td>17‑24 Nisan 2027</td><td>—</td><td>—</td></tr>
+  </table></div>
+  <div class="note">Bu tablo henüz doldurulmadı: PWCA seçim listeleri sayfaya sonradan (Livewire ile) yüklendiği için otomatik olarak okunamadı. Değerler <a href="https://pwca.org/events/past">pwca.org/events/past</a> altındaki etkinlik sayfalarından elle alınacak.</div>
+</section>
+
 <section id="dusurme">
   <h2>Değer düşürme kuralları</h2>
   <p>Harf tablosundaki satır, yarışmanın "nominal" seviyesidir. Yarışma zayıf geçtiyse PWCA satırı bir veya iki aşağı kaydırır; yani aynı derece daha kötü harf verir.</p>
   <ul>
-    <li><b>Birincinin toplam puanı düşükse.</b> Ligler hariç tüm seçici yarışmalarda, yarışma birincisinin toplam puanına bakılır (atılan/discard görevler düşüldükten sonra). Mesafe yarışlarında her görev en fazla 1000 puan değerindedir ve kısa, hızlı biten ya da az pilotun gol yaptığı görevler 1000'in altında değerlenir. Birincinin toplamı <b>1350'nin altındaysa</b> (kabaca 1.5 tam görevden az uçulmuş demektir) yarışma <b>1 seviye</b>, <b>825'in altındaysa 2 seviye</b> düşürülür. Beş günlük bir yarışmada 2‑3 tam görev uçulduysa birinci 2000+ puan alır ve bu kural tetiklenmez.</li>
+    <li><b>Birincinin toplam puanı düşükse.</b> Ligler hariç tüm seçici yarışmalarda, yarışma birincisinin toplam puanına bakılır (atılan/discard task'lar düşüldükten sonra). Mesafe yarışlarında her task en fazla 1000 puan değerindedir ve kısa, hızlı biten ya da az pilotun gol yaptığı task'lar 1000'in altında değerlenir. Birincinin toplamı <b>1350'nin altındaysa</b> (kabaca 1.5 tam task'tan az uçulmuş demektir) yarışma <b>1 seviye</b>, <b>825'in altındaysa 2 seviye</b> düşürülür. Beş günlük bir yarışmada 2‑3 tam task uçulduysa birinci 2000+ puan alır ve bu kural tetiklenmez.</li>
     <li><b>Katılım azsa.</b> Ligler hariç tüm seçici yarışmalar 50'den az pilotla 1 seviye, 30'dan az pilotla 1 seviye daha düşer (2026'da yeni, önceden sadece Pre‑PWC için geçerliydi).</li>
     <li><b>Pre‑PWC</b> nominal Seviye 3'tür; 50'den az pilotla 4, 30'dan az pilotla 5 olur; ayrıca birincinin puanı düşükse yukarıdaki kural da uygulanır.</li>
-    <li><b>Eski sonuçlar.</b> Bir önceki sezonun sonuçları tam değerinde sayılır. İki önceki sezon 2 harf (PWC etkinlikleri 1 seviye) düşürülür; en iyi düşürülmüş harf, geçen sezonun zayıf harfinin yerine geçebilir. Daha eski sonuçlar X sayılır. Cari sezonun sonuçları, PWC etkinlikleri hariç, seçimde kullanılmaz.</li>
+    <li><b>Eski sonuçlar.</b> Bir önceki sezonun sonuçları tam değerinde sayılır. İki önceki sezonun harfleri 2 basamak düşürülür (PWC etkinlikleri 1 seviye düşürülür); en iyi düşürülmüş harf, geçen sezonun zayıf harfinin yerine geçebilir. Daha eski sonuçlar X sayılır. Cari sezonun sonuçları, PWC etkinlikleri hariç, seçimde kullanılmaz.
+      <br><span class="muted">Örnek (2026 sezonu başvurusu): 2025'te Türkiye Şampiyonası 8. (H) ve TPS 12. (J) olan pilotun ham harfleri "HJ". Aynı pilot 2024'te Türkiye Şampiyonası 2. (C) olmuşsa bu harf 2 basamak düşerek E sayılır ve zayıf harf J'nin yerine geçer: başvuru "EH" ile yapılır. 2023 ve öncesi sonuçlar hiç sayılmaz.</span></li>
     <li><b>Yapılamayan şampiyona.</b> Ulusal şampiyona yapılamadıysa önceki yılın şampiyonası 1 seviye düşürülerek kullanılır.</li>
-    <li><b>Aynı yarışmadan tek sonuç.</b> Hem açık hem ulusal şampiyona olan bir yarışmadan pilot yalnızca daha iyi olan tek sonucunu kullanabilir. Yabancı pilotlar için açık yarışmanın seviyesi, katılan ülkelerin en iyisinin seviyesidir.</li>
+    <li><b>Aynı yarışmadan tek sonuç.</b> Hem açık hem ulusal şampiyona olan bir yarışmadan pilot yalnızca daha iyi olan tek sonucunu kullanabilir.</li>
+    <li><b>Açık yarışmada yabancı pilotun seviyesi.</b> Birden fazla ülkenin şampiyonasını barındıran açık bir yarışmada yabancı pilotlar için seviye, katılan ülkelerin en iyisinin seviyesidir; ev sahibi ülkenin pilotları kendi ulusal sıralamaları ve kendi seviyeleriyle değerlendirilir.
+      <br><span class="muted">Örnek (PWCA kurallarından): Nordic Open aynı anda Norveç (Seviye 4), İsveç (5), Danimarka (5) ve Finlandiya (6) şampiyonası ise, bu yarışmaya giden bir Türk pilot açık klasmanda Seviye 4 satırından harf alır; 3. olursa C. Norveçli pilot ise kendi ulusal sıralamasından Seviye 4 ile, Finli pilot kendi ulusal sıralamasından Seviye 6 ile harf alır.</span></li>
     <li><b>Sakatlık.</b> Önceki sezon uçamayan pilot belgeyle başvurursa bir önceki sezonun sonuçları kullanılabilir; iki sezon aradan sonra 1 harf düşürülür, daha uzun arada kullanılamaz.</li>
   </ul>
 </section>
@@ -346,8 +413,17 @@
   <p>Süper Final'e harf değil, sezonun PWC sonuçları götürür. PWC etkinliğinde uçan herkes Süper Final'e otomatik kayıtlıdır.</p>
   <ul>
     <li>Yılın en iyi <b>100 pilotu</b> ve en az <b>10 kadın pilot</b> seçilir; Paragliding Legends ayrıca davet edilir. Wildcard yoktur.</li>
-    <li><b>Anında seçim:</b> her PWC etkinliğinde ve bir önceki Süper Final'de üst sıradaki pilotlar garanti yer alır. Sayı, etkinliğin uçuş kalitesine (Flying Quality = görevlerin Day Quality toplamı) bağlıdır: FQ 0.7‑1.5 → ilk 5 pilot + 1 kadın; 1.5‑2.0 → ilk 10 + 2 kadın; 2.0 ve üstü → ilk 15 + 3 kadın.</li>
-    <li>Sezonun ya da önceki Süper Final'in tam geçerli herhangi bir görevini kazanan pilot anında seçilir.</li>
+    <li><b>Anında seçim:</b> her PWC etkinliğinde ve bir önceki Süper Final'de üst sıradaki pilotlar garanti yer alır. Sayı, etkinliğin uçuş kalitesine bağlıdır. Uçuş kalitesi (Flying Quality, FQ) = o etkinlikte uçulan task'ların Day Quality değerlerinin toplamı; tam değerli bir task 1.0'dır.</li>
+  </ul>
+  <ul class="rank" style="max-width:520px">
+    <li><span>FQ 0.7'nin altında</span><span>kimse anında seçilmez</span></li>
+    <li><span>FQ 0.7 – 1.49</span><span>ilk 5 pilot + ilk 1 kadın</span></li>
+    <li><span>FQ 1.5 – 1.99</span><span>ilk 10 pilot + ilk 2 kadın</span></li>
+    <li><span>FQ 2.0 ve üstü</span><span>ilk 15 pilot + ilk 3 kadın</span></li>
+  </ul>
+  <p class="muted">Örnek: Bir PWC'de 5 task uçulmuş ve her biri 0.5 Day Quality almışsa FQ = 2.5; genel klasmanda ilk 15 ve ilk 3 kadın pilot Süper Final'e anında seçilir. Başka bir PWC'de hava kötü gitmiş, 2 task uçulmuş ve toplam FQ 1.2 kalmışsa yalnızca ilk 5 pilot ve ilk 1 kadın anında seçilir; 6. olan pilot bekleme listesine düşer.</p>
+  <ul>
+    <li>Sezonun ya da önceki Süper Final'in tam geçerli herhangi bir task'ını kazanan pilot anında seçilir.</li>
     <li>Değer düşürülmemiş bir <b>Pre‑PWC'nin birincisi</b> Süper Final'e seçilir. Asya Turu podyumu ve kadın birincisi de seçilir.</li>
     <li>Kalan yerler <b>bekleme listesinden</b> bloklar hâlinde dolar: her blok, her PWC etkinliğinden sıradaki 1‑3 pilotu (yine FQ'ya göre) içerir. 7 günlük ödeme döngüsü uygulanır.</li>
     <li>Eski Tour ve Süper Final şampiyonları, FAI Dünya Şampiyonları ve mevcut Kıta Şampiyonları her zaman kabul edilir.</li>
@@ -371,8 +447,8 @@
   <h3>Türkiye Şampiyonası (Madde 19)</h3>
   <ul>
     <li>Her yıl düzenlenir, en az 1 yarışmadan oluşur; her yarışma antrenman günü hariç en az 5 gündür. Aynı zamanda TPS'ye puan veren yarışmadır.</li>
-    <li>Katılım için THSF P4 ve üzeri lisans, Bakanlık sporcu lisansı ve deneyim şartı: 40 km üzeri GPS kayıtlı en az 2 doğrusal uçuş, ya da 30 km'lik 2 FAI üçgeni, ya da bir yarışma görevinde uçulmuş 60 km üzeri en az 1 uçuş.</li>
-    <li>Birden fazla ayak varsa pilotun şampiyona puanı tüm ayaklardaki tüm görev puanlarının toplamıdır; skorlama yönteminde discard varsa uygulanır.</li>
+    <li>Katılım için THSF P4 ve üzeri lisans, Bakanlık sporcu lisansı ve deneyim şartı: 40 km üzeri GPS kayıtlı en az 2 doğrusal uçuş, ya da 30 km'lik 2 FAI üçgeni, ya da bir yarışma task'ında uçulmuş 60 km üzeri en az 1 uçuş.</li>
+    <li>Birden fazla ayak varsa pilotun şampiyona puanı tüm ayaklardaki tüm task puanlarının toplamıdır; skorlama yönteminde discard varsa uygulanır.</li>
     <li>Yabancı pilotlara açıktır. Aynı organizasyon içinde PWC test yarışması, Türkiye Şampiyonası ayağı ve ulusal yarışma birlikte yapılabilir; PWCA kuralına göre böyle bir yarışmadan pilot yalnızca daha iyi olan tek sonucunu kullanabilir.</li>
   </ul>
 </section>
@@ -415,15 +491,6 @@
     <li>Kriterlerde sayılan suçlardan mahkûmiyet bulunmaması (TCK 53 kapsamı, şike, doping vb.).</li>
     <li>Kafile kurallarına uymamak, mazeretsiz katılmamak veya terk etmek millî takım hakkını süreli/süresiz kaybettirebilir.</li>
   </ul>
-
-  <h3>Bir sezonu nasıl planlamalı?</h3>
-  <ol>
-    <li><b>Türkiye Şampiyonası'na mutlaka katıl.</b> Hem PWC harfi hem TPS hem millî takım bu yarışmadan geçer.</li>
-    <li><b>TPS'ye puan veren diğer 2 yarışmaya git.</b> En iyi 2 WPRS puanı sayıldığı için üç yarışmadan ikisinde iyi uçmak yeter; üçüncüsü sigorta olur.</li>
-    <li><b>Türkiye'deki Pre‑PWC'yi kaçırma.</b> Seviye 3 olduğu için Türkiye Şampiyonası'ndan iki basamak daha iyi harf verir (ilk 2'ye girene A). TPS'ye sayılmaz ama PWC harfi için en kazançlı yarışmadır.</li>
-    <li><b>WPRS'i kalabalık ve güçlü yarışmalarda büyüt.</b> Hem TPS puanın hem ülke puanı WPRS'ten gelir.</li>
-    <li>Harfler bir sonraki sezon için geçerli, iki sezon sonra 2 harf düşer. PWC'ye kayıt etkinlikten 90 gün önce kapanır; sezon başında tüm etkinliklere birden başvurabilirsin.</li>
-  </ol>
 </section>
 
 <section id="formul">
@@ -432,13 +499,24 @@
   <div class="tbl"><table>
     <tr><th>Faktör</th><th>Anlamı</th><th>Nasıl hesaplanır</th></tr>
     <tr><td><b>Pp</b><br>pilot puanı</td><td>Senin o yarışmadaki performansın</td><td><span class="f">(puanın − sonuncunun puanı) / (birincinin puanı − sonuncunun puanı)</span>. Birinci 1.0, sonuncu 0.0 alır. Sıraya değil, gerçek puan farkına göre dağılır.</td></tr>
-    <tr><td><b>Pq</b><br>katılımcı kalitesi</td><td>Yarışmaya gelen pilotlar ne kadar güçlü?</td><td>Katılan pilotların yarışma öncesi WPRS puanları toplanır (Pq_srp), "dünyanın en iyileri gelseydi" olacak toplama (Pq_srtp) bölünür. <span class="f">Pq = srp/srtp × (1 − Pq_min) + Pq_min</span>, alt sınır 0.2. En güçlü yarışmalar 0.9'un üstüne çıkar (Montegrappa 2026: 0.952).</td></tr>
+    <tr><td><b>Pq</b><br>katılımcı kalitesi</td><td>Yarışmaya gelen pilotlar ne kadar güçlü?</td><td>Katılan pilotların yarışma öncesi WPRS puanları toplanır (Pq_srp), "dünyanın en iyileri gelseydi" olacak toplama (Pq_srtp) bölünür. <span class="f">Pq = srp/srtp × (1 − Pq_min) + Pq_min</span>, alt sınır 0.2. En güçlü yarışmalar 0.9'un üstüne çıkar.</td></tr>
     <tr><td><b>Pn</b><br>katılımcı sayısı</td><td>Yarışma kalabalık mı?</td><td><span class="f">Pn = pilot sayısı / son 12 ayın ortalama pilot sayısı</span>, tavan 1.2. Ortalamanın %20 üstü tam değer alır; bu tavan sayesinde birinci 100'ün üstüne çıkabilir (tavan 120).</td></tr>
-    <tr><td><b>Ta</b><br>yarışma başarısı</td><td>Kaç geçerli görev uçuldu?</td><td>0 görev: 0 · 1 görev: 0.5 · 2 görev: 0.8 · 3+ görev: 1.0. Yani yarışma 3 geçerli görevle tam değerine ulaşır.</td></tr>
-    <tr><td><b>Td</b><br>zaman aşınması</td><td>Sonuç ne kadar eski?</td><td><span class="f">Td = 1 / (1 + 2^(gün/1096 × 20 − 10))</span>. İlk aylarda ~1.0, 1.5 yılda 0.5, 3 yılda 0.</td></tr>
+    <tr><td><b>Ta</b><br>yarışma başarısı</td><td>Kaç geçerli task uçuldu?</td><td>0 task: 0 · 1 task: 0.5 · 2 task: 0.8 · 3+ task: 1.0. Yani yarışma 3 geçerli task'la tam değerine ulaşır.</td></tr>
+    <tr><td><b>Td</b><br>zaman aşınması</td><td>Sonuç ne kadar eski?</td><td><span class="f">Td = 1 / (1 + 2^(gün/1096 × 20 − 10))</span>. İlk aylarda ~1.0, 1.5 yılda 0.5, 3 yılda 0. <a href="https://justacro.com/files/FAI/WPRS_formula_described.pdf">S‑eğrisi grafiği (CIVL belgesi)</a>.</td></tr>
   </table></div>
   <h3>Gerçek örnek: Trofeo Montegrappa 2026</h3>
-  <p>130 pilot, 5 görev, Pq 0.952, Pn 1.200 (tavan), Ta 1.000. Birinci: 1.0 × 0.952 × 1.2 × 1.0 × 100 = <b>114.2</b>; 235 gün sonra Td 0.986 ile <b>112.6</b>. Onuncu, Pp 0.869 ile 97.8 puan aldı. Aynı tarihte dünya genelinde son 12 ayda 167 yarışma ve 11 539 pilot katılımı vardı; "ortalama pilot sayısı" bu veriden hesaplanır.</p>
+  <ul class="rank" style="max-width:560px">
+    <li><span>Pilot sayısı</span><span>130</span></li>
+    <li><span>Geçerli task</span><span>5</span></li>
+    <li><span>Pq (katılımcı kalitesi)</span><span>0.952</span></li>
+    <li><span>Pn (katılımcı sayısı, tavan)</span><span>1.200</span></li>
+    <li><span>Ta (3+ task)</span><span>1.000</span></li>
+    <li><span>Birincinin puanı = 1.0 × 0.952 × 1.2 × 1.0 × 100</span><span>114.2</span></li>
+    <li><span>235 gün sonra Td</span><span>0.986</span></li>
+    <li><span>Birincinin bugünkü puanı = 114.2 × 0.986</span><span>112.6</span></li>
+    <li><span>10. pilot (Pp 0.869) bugünkü puanı</span><span>97.8</span></li>
+  </ul>
+  <p class="muted">Aynı tarihte dünya genelinde son 12 ayda 167 yarışma ve 11 539 pilot katılımı vardı; "ortalama pilot sayısı" bu veriden hesaplanır. Kaynak: <a href="https://civlcomps.org/ranking/paragliding-xc/competition?id=8769&ranking_id=1954">CIVL yarışma puan dökümü</a>.</p>
   <div class="note">Faktör tanımları CIVL'in 2007 Plenary'de kabul ettiği ve bugün de Section 7E'de geçerli olan formülden alındı; civlcomps.org her yarışma için bu faktörleri yayınlar. Otorite metin <a href="https://www.fai.org/civl-documents">FAI CIVL Documents</a> altındaki Section 7E'dir.</div>
 </section>
 
@@ -455,6 +533,11 @@
     <li><a href="https://thsf.org.tr/wp-content/uploads/2026/05/Yamac-Parasutu-Milli-Takimi-Secme-Kriterleri-300420261348-1.pdf">THSF Mesafe ve Hedef Millî Takımı Seçme Kriterleri</a> (30 Nisan 2026): Madde 2.</li>
   </ul>
   <p class="muted">Bu sayfa resmi bir belge değildir. PWCA kuralları her sezon güncellenir ve ülke seviye tablosu her sezon yeniden hesaplanır; başvurmadan önce pwca.org'daki güncel kuralları ve THSF'nin güncel talimatlarını kontrol edin.</p>
+</section>
+
+<section id="sorumluluk">
+  <h2>Sorumluluk notu</h2>
+  <p>Bu sayfa yapay zekâ yardımıyla hazırlanmış, kaynak belgelerle karşılaştırılıp elle düzenlenmiştir. Yine de gözden kaçan hatalar, eksik ya da güncelliğini yitirmiş bilgiler olabilir. Burada yazanlar bilgilendirme amaçlıdır; PWC başvurusu, millî takım seçimi veya herhangi bir resmi işlem için PWCA, CIVL ve THSF'nin güncel belgeleri esas alınmalıdır. Hata görürseniz bildirin.</p>
 </section>
 
 </main>
